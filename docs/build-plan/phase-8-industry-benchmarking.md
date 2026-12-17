@@ -531,6 +531,37 @@ amortisation usually sit in the notes, and how reliably they are tagged in iXBRL
 is unknown. **Add to the one-day spike:** for one sector, what share of filings
 give a usable EBITDA, and not just turnover and profit?
 
+## Who already does this
+
+`[VERIFIED 2026-12-17]` **Moody's FAME** (formerly Bureau van Dijk) already sells
+the data half of this feature. It covers UK and Irish companies using
+information filed at Companies House, and its **peer comparison finds the 10
+closest companies by size and UK SIC code**. Moody's is folding FAME into Orbis.
+
+**So the industry data itself is not unique.** What we have not found anyone
+doing is putting it **next to a covenant test**: the covenant-vs-statutory
+EBITDA gap, refreshed every quarter, for small funds. ⚠️ Not found is not proof
+of absence. Two uniqueness claims in this repo have already been wrong
+(`../positioning/corrections-register.md` §1, §9).
+
+**Three consequences:**
+
+1. **Discovery question:** *"Do you use FAME or Orbis when you look at a
+   borrower?"* If analysts already pull FAME peers by hand into covenant work,
+   that is the exact pain this feature removes.
+2. **Build or buy:** if the one-day spike shows iXBRL is too messy (especially
+   EBITDA), licensing FAME data is the fallback. Price unknown, and it would
+   bring back the paid-data counterparty risk rejected above, so free filings
+   stay the first choice.
+3. **University access:** FAME is widely available through UK university
+   libraries, which is a cheap way to see what analysts see today. University
+   licences are normally academic-use only, so **look, don't build on it.**
+
+Sources: [Newcastle University FAME guide](https://libguides.ncl.ac.uk/company/fame) ·
+[Cranfield: running a peer analysis in Fame](https://blogs.cranfield.ac.uk/library/peer-analysis-fame/) ·
+[ICAEW: UK and Irish company reports](https://www.icaew.com/library/company-research/uk-and-irish-company-reports) ·
+[Beauhurst on FAME and Orbis](https://beauhurst.com/blog/best-dun-bradstreet-alternatives-for-uk-company-intelligence/)
+
 ## Later: the same data at due diligence
 
 `[Jainam 2026-12-17, not in scope yet]` Industry data also answers due diligence

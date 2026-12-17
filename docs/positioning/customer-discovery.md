@@ -80,6 +80,10 @@ are worthless; facts about recent behaviour are not):
 5. *"When a borrower sends their compliance certificate, what arrives — PDF, Excel, or
    both?"* — answers `../open-questions.md` Q3
 6. *"Have you looked at Lumonic or ExactCov? Why didn't you buy?"* — answers Q1b
+7. *"Do you use FAME or Orbis, or any industry data, when you look at a
+   borrower?"* — tests whether industry comparison is a real habit
+8. *"Besides the quarterly certificate, do borrowers send you anything
+   monthly?"* — answers Q4
 
 **Never ask "would you use this?"** Everyone says yes to be polite.
 
