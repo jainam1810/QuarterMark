@@ -1,8 +1,8 @@
 # Phase 6 — Companies House early warning
 
-**Verdict: ✅ Buildable, free, and the only feature I could not find a
-competitor offering.** Constraints are real but well-documented.
-Checked 2026-10-25.
+**Verdict: ✅ Buildable and free. Not unique: UK credit monitoring tools
+already watch the register. What we have not found is a covenant tool that does.**
+Checked 2026-10-25. **Corrected 2026-12-17**, see below.
 
 ## Why this phase matters commercially
 
@@ -10,10 +10,35 @@ ExactCov, Lumonic and CovenantIQ all monitor *documents* — overdue deliverable
 stale data, reporting calendars. **None of them mention monitoring the public
 register**: new charges, director resignations, insolvency notices.
 
-⚠️ Absence from a marketing page is not proof of absence from a product. But it
-is the one capability on our roadmap with no visible competitor, and it is
-UK-registry-specific plumbing — unglamorous, no payoff for a US-built product.
-See `../positioning/competitive-landscape.md`.
+> ⚠️ **CORRECTION 2026-12-17.** This document said Companies House monitoring
+> was *"the only feature I could not find a competitor offering"*. That was
+> true only among **covenant monitoring** tools. UK **credit monitoring** tools
+> already do it:
+>
+> - **Red Flag Alert** (built by Begbies Traynor) alerts on directorship and
+>   ownership changes, CCJs, court petitions and liquidity drops, and claims to
+>   track 90+ signals per company.
+> - **Creditsafe** sends company monitoring alerts by email as changes happen.
+> - **Company Watch** offers real-time monitoring and an H-Score that compares
+>   each company with industry averages.
+>
+> The search was scoped to covenant tools, so these were missed. Same failure
+> as corrections §1 and §9.
+
+**What survives:** a fund can buy register alerts today, but in a **separate
+tool**, unconnected to its covenants. Our version puts the event **next to the
+covenant it threatens**: a new charge shown on the borrower's covenant page, not
+in another inbox. That is an integration advantage, not a unique capability.
+Pitch it that way.
+
+**New discovery question:** *"Do you use Red Flag Alert, Creditsafe or similar
+for your borrowers?"* If yes, the event data is already paid for, and our value
+is only the connection to covenants.
+
+Sources: [Red Flag Alert monitoring](https://redflagalert.com/monitor) ·
+[Red Flag Alert vs Creditsafe](https://redflagalert.com/insights/how-we-compare/rfa-vs-creditsafe) ·
+[Creditsafe company monitoring](https://www.creditsafe.com/us/en/credit-risk/credit-reports/company-monitoring.html) ·
+[Company Watch](https://www.companywatch.net/)
 
 It also fixes the overclaim in the pitch: daily monitoring does **not** give
 fresh financials (UK private companies file annually, often abridged and late).

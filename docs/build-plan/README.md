@@ -59,10 +59,13 @@ Traffic lights, headroom trends, the calculation trace. Newsreader + Schibsted
 Grotesk, white/black/purple, motion.
 **The first thing you can show a fund.**
 
-### Phase 6 — Companies House early warning 🎯 *the open gap*
+### Phase 6 — Companies House early warning
 Single-consumer fan-out (two-connection limit), nightly reconnect, charges /
 director changes / insolvency notices.
-**The only feature with no competitor doing it.**
+~~The only feature with no competitor doing it.~~ **Corrected 2026-12-17:** UK
+credit monitoring tools (Red Flag Alert, Creditsafe, Company Watch) already
+watch the register. No covenant tool we found does, so the advantage is putting
+the alert next to the covenant, not the alert itself.
 
 ### Phase 7 — Reporting
 ⚠️ The original plan contained **nothing beyond this heading**. Scope has since

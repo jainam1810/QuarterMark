@@ -187,7 +187,8 @@ Current candidate answers, and their status:
 | Claim | Status |
 |---|---|
 | UK/European document depth (LMA drafting, Companies House, GBP/EUR) | `[ASSERTED]` — load-bearing and still unproven |
-| Companies House registry monitoring | `[VERIFIED]` no competitor advertises it |
+| Companies House registry monitoring | ⚠️ **Corrected 2026-12-17:** no *covenant* tool advertises it, but Red Flag Alert, Creditsafe and Company Watch do. The advantage is the alert next to the covenant |
+| Borrower vs industry comparison | ⚠️ Allvue does it for big funds from pooled private data. Moody's FAME and Company Watch compare UK companies with their industry, but not alongside covenants |
 | Showing what we **could not** extract | **New** — `../decisions/0005-verification-model.md` |
 | Statutory-vs-covenant EBITDA gap as an add-back signal | **New** — `../build-plan/phase-8-industry-benchmarking.md` |
 | Founder-level support | Structural, not defensible long-term |

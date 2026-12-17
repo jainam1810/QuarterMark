@@ -195,3 +195,23 @@ industry figure and a one-year trend.
 
 **Process lesson, the second this week:** when a secondary source states a limit, check
 the primary site for the exception before building a recommendation on it.
+
+---
+
+## 11. "Companies House monitoring is the one feature no competitor offers"
+
+**Status: `[FALSE]` as stated.** Found 2026-12-17, during a wider scan Jainam asked for.
+
+True among **covenant monitoring** tools only. UK **credit monitoring** tools already
+watch the register: **Red Flag Alert** (Begbies Traynor) alerts on director and ownership
+changes, CCJs and court petitions; **Creditsafe** sends company change alerts; **Company
+Watch** offers real-time monitoring with industry comparison.
+
+**Root cause:** the competitor search only covered covenant tools, so it missed a whole
+adjacent category. Third uniqueness claim in this register to fail the same way (§1, §9).
+
+**Say instead:** funds can buy register alerts today, but in a separate tool. QuarterMark
+puts the alert on the borrower's covenant page, next to the covenant it threatens.
+
+**Process lesson:** before claiming "nobody does X", search for X itself, not just for X
+inside our own category.
