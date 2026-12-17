@@ -99,6 +99,40 @@ do not describe.
    to rely on the lender's existing definitions, not extraction from the
    agreement.
 
+### Capsa AI and ArcaLabs, read directly (2026-12-17)
+
+`[VERIFIED from their own sites]`
+
+| | **Capsa AI** (capsa.ai) | **ArcaLabs** (arcalabs.ai) |
+|---|---|---|
+| What it is | "The AI Platform for Private Capital": deal sourcing, due diligence, IC memos, NDA review, portfolio reporting | "The AI workspace for finance" (banking, PE, public markets, private credit). Says it is "not a portfolio or loan management system" |
+| Company | Founded 2024, London and New York; press reports an $18M Series A; named customers Capital D, Quadriga Capital, Hannover Finanz | Palo Alto; pre-seed from Contrary; no customers named |
+| Covenant work | In one article only: applies the agreement's own definitions, "flags add-back caps", shows the bridge from reported to covenant EBITDA. No monitoring page | Extracts tests, definitions and deadlines; recomputes leverage and coverage; **reruns the test on a schedule**; drafts a compliance certificate |
+| Citations | Every figure links to its source passage | Clause level; click a figure to open the source line |
+| Headroom, cure, forecast, step-downs, stress | Not mentioned | Not mentioned |
+| Industry comparison | Compares with the firm's **own past deals** plus unnamed licensed data | Pulls "comparable credits" from **FactSet**, licence included per seat |
+| Add-back gap, registry alerts, amendments | Not mentioned | Not mentioned |
+| Other strengths | **Links one company across its legal, trading and deal names**; legal precedent review against terms the firm negotiated before; CRM, email and SharePoint connections; IC memo in the firm's Word template; consultants set it up | Underwriting memo in house style; real Excel and Word output with formulas; per-deal email address; reads the data room |
+| Security | SOC 2 Type II; UK hosting offered; ICO registered | SOC 2 Type II; US hosted |
+
+### Features these four have that our MVP plan lacks
+
+Ranked by value to a small fund. See `../build-plan/mvp-plan.md`, "Added from
+the competitor review".
+
+| Feature | Who has it | Why it matters |
+|---|---|---|
+| **Quarterly monitoring note, drafted for sign-off** | Levercon, Resiliq, ArcaLabs (memos) | The analyst's real output each quarter is a written note, not a ratio. We compute every fact that goes in it |
+| **Chasing borrowers** for reports, with reminders when overdue | Levercon | Pure time saving, which is the product's stated purpose |
+| **Investor evidence** (DDQ answers, proof of monitoring) | Levercon | Matches our own positioning: the COO must show investors the fund monitors properly |
+| **Email in**: a per-borrower address that files what arrives | ArcaLabs, Capsa | Removes the upload step; the README already promises it |
+| **Terms compared with the fund's past deals** | Capsa | The covenant pattern library in the README; needs several agreements first |
+| SOC 2 Type II | Capsa, ArcaLabs | Not a feature, but a sales gate we do not pass yet |
+
+**Not one of the four mentions amendment and waiver tracking**, though the
+market summary lists version drift after amendments as a core problem. The
+README promises it and the MVP plan had left it out.
+
 ## Strategy
 
 **Do not compete on price.** Decided 2026-08-21. A newer entrant will always undercut; cutting

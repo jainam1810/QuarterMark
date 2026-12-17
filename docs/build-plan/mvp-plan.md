@@ -181,6 +181,25 @@ or registry alerts. See `../positioning/competitive-landscape.md`.
 | **Excel tracker import** | Nothing re-typed; the fund's spreadsheet becomes the starting point | Not advertised | README "Sits alongside Excel" |
 | **Excel backtest workbook** | Every number checkable offline | Lumonic advertises source traceability | ADR 0005 |
 
+## Added from the competitor review (proposed, Jai to confirm)
+
+Reading Levercon, Resiliq, Capsa AI and ArcaLabs on 2026-12-17 showed five
+things worth adding (`../positioning/competitive-landscape.md`).
+
+| Feature | What we would build | Where | Extra time `[ESTIMATE]` |
+|---|---|---|---|
+| **Amendments and waivers** | Upload an amendment; AI shows what changed in the covenants; analyst approves; a new locked version takes effect from its date. Waivers recorded against the test they cover | M3, M4 | Small: versioned definitions are already in the schema |
+| **Quarterly monitoring note** | One page per borrower: results, headroom, forecast, industry position, events. The engine supplies every number; Claude drafts the wording; the analyst edits and signs off. Word and PDF | M4 | About 3 days |
+| **Borrower chasing** | A calendar of what each borrower owes and when; reminder emails before and after the due date; overdue list on the dashboard | M5 | About 1 week |
+| **Investor evidence pack** | One click: every covenant tested this period, who approved it, when, against which version. Built from the audit trail | M7 | About 3 days |
+| **Email in** | A private address per borrower; attachments file themselves against the facility and queue for review | After MVP | About 1 week, plus attachment scanning |
+
+With the first four, the estimate moves from about 16 weeks to **about 18**.
+
+**Left for later:** comparing terms with the fund's past deals (needs several
+agreements loaded), underwriting memos, and an MCP connection for AI
+assistants.
+
 ## Honesty rules for forecasting
 
 Forecasting is where a product like this most easily overclaims. These rules
