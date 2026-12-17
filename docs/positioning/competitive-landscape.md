@@ -58,6 +58,47 @@ comparison or the add-back gap.
 
 **To do before any pitch names a competitor:** read each vendor's site directly.
 
+### Levercon and Resiliq, read directly (2026-12-17)
+
+`[VERIFIED from their own sites]` Both are real. Both are **broader and
+shallower on covenants** than the summary claimed.
+
+| | **Levercon** (levercon.ai) | **Resiliq** (resiliq.com) |
+|---|---|---|
+| What it is | "The AI operating system for private lenders": portfolio management, investor DDQs, loan monitoring, reporting, origination | "The Quant & AI Platform for Private Markets": one of eight verticals is private credit |
+| Company | Founders Cara Davies and Jake Carp; backed by Airtree; "lenders managing $30B+"; one named customer (Roadnight Capital) | Nydalen Technologies AS, Oslo; no customers, founders or funding named |
+| Covenant extraction from agreements | Not stated; it tests against the lender's own model and definitions | **Yes**: extracts definitions, thresholds and schedules |
+| Page citations | **Yes**, page level | Not stated |
+| Headroom | Flags "narrowing headroom", no method given | Not mentioned |
+| **Equity cure sizing** | **Not mentioned** (the summary was wrong) | Not mentioned |
+| **Forecasting** | Not mentioned; backward trends only | Flags "covenant drift or breaches before test dates"; no method described |
+| Step-down schedules | Not mentioned | Not mentioned |
+| **Stress testing** | Not mentioned | **Yes**: rate shocks of +100 to +300 bps, recovery waterfalls |
+| Excel | Spreads financials into the lender's existing models; no add-in or formula export | Not mentioned; spreadsheets are cast as the problem |
+| **Industry comparison** | Not mentioned; compares borrowers within the fund's book | Generic "peer benchmarking", not credit-specific, no data source named |
+| **Add-back gap** | Not mentioned | Sample screen shows add-backs; no comparison with accounts |
+| Registry or early-warning alerts | Not mentioned | Not mentioned |
+| UK signal | None stated | None; EU framing (GDPR, DORA) |
+| Pricing | Not published | Tiers named, prices not visible |
+| Security | SOC 2 Type II and ISO 27001 "under way" | Lists SOC 2 and ISO 27001 without saying they are held |
+
+Not read: Levercon's privacy and trust sub-pages; Resiliq's pricing section
+(loads by script) and other vertical pages. Features may exist that the sites
+do not describe.
+
+**What this means for us:**
+
+1. **Stress testing is not unique.** Resiliq advertises rate shocks.
+2. **Forecasting is claimed by Resiliq, without a method.** Ours shows
+   step-downs, cushion, trend and cure separately, each with its working.
+3. **Neither site mentions** step-downs, equity cure sizing, industry
+   comparison from public filings, the add-back gap, registry alerts, or the
+   UK. That is the space the MVP plan targets.
+4. **Levercon is the nearest in spirit**: it fits around the lender's own
+   models and has a named customer saying it went live in 4 weeks. It appears
+   to rely on the lender's existing definitions, not extraction from the
+   agreement.
+
 ## Strategy
 
 **Do not compete on price.** Decided 2026-08-21. A newer entrant will always undercut; cutting

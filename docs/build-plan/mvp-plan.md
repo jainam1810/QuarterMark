@@ -159,10 +159,11 @@ all of them together, on each contract's exact definitions, for small UK
 funds.** Not found is not proof of absence; three uniqueness claims in this
 repo have already failed (`../positioning/corrections-register.md`).
 
-⚠️ **"Not advertised" below means "not found by us".** A market summary pasted
-on 2026-12-17 names Levercon (headroom and cure sizing beside Excel) and
-Resiliq (covenant drift before test dates, rate shocks). Neither could be
-confirmed by search; see `../positioning/competitive-landscape.md`.
+⚠️ **"Not advertised" below means "not found by us".** Levercon's and Resiliq's
+own sites were read on 2026-12-17: **Resiliq advertises rate-shock stress
+testing and flags "covenant drift" before test dates** (no method described);
+neither mentions step-downs, cure sizing, industry comparison, the add-back gap
+or registry alerts. See `../positioning/competitive-landscape.md`.
 
 | Feature | Value | Who else does something like it | Source |
 |---|---|---|---|
@@ -173,7 +174,7 @@ confirmed by search; see `../positioning/competitive-landscape.md`.
 | **Equity cure calculator** | The question asked at every breach | Allvue publishes nothing on it | technical-research line 957; closed-form `minimum_required`, architecture-proposals lines 4417 and 4790 |
 | **Industry comparison, all sectors** | One company or the whole industry? | Allvue (pooled private data, big funds); FAME and Company Watch (no covenants) | `phase-8-industry-benchmarking.md` |
 | **Add-back gap** | Passes its covenant but is worse than its industry | Not found | `phase-8-industry-benchmarking.md` |
-| **Stress test + plain-English questions** | "Who breaches if profits fall 10%" in seconds | 73 Strings advertises scenario analysis | README, "Very hard" tier |
+| **Stress test + plain-English questions** | "Who breaches if profits fall 10%" in seconds | 73 Strings advertises scenario analysis; Resiliq advertises rate shocks | README, "Very hard" tier |
 | **Day-one history** | The trend and forecast work from the first upload | Not advertised by the tools we checked | architecture-proposals line 3371 |
 | **Combined "look now" alert** | Every signal in one place, next to the covenants | Red Flag Alert and Creditsafe alert separately, without covenants | README "Agentic monitoring" |
 | **Gazette winding-up petitions** | The most severe public distress signal, free | Red Flag Alert | technical-research line 1536 |
