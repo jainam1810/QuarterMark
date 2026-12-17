@@ -497,6 +497,40 @@ parser coordinate systems. Open-source extractors exist (e.g. `mrbrianevans/ch-x
 produces long-format facts) and should be evaluated before writing our own, per
 the standing rule on using a safe existing library.
 
+## Build steps
+
+**Once, at setup:**
+
+1. **Company list.** Download Companies House basic company data: every company
+   number with its SIC code.
+2. **12 monthly accounts files.** Download the last 12 from the monthly accounts
+   page. Each ZIP holds thousands of small files, one per company's accounts.
+3. **Read the numbers.** From each file's iXBRL tags take turnover, operating
+   profit, depreciation and amortisation, borrowings, cash, period end, and the
+   prior-year figures. Evaluate `mrbrianevans/ch-xbrl` before writing our own.
+4. **Keep usable companies.** Drop filings with no profit and loss (small and
+   micro companies).
+5. **Calculate per company.** Statutory EBITDA = operating profit +
+   depreciation + amortisation. Leverage = (borrowings − cash) ÷ EBITDA. Margin.
+6. **Group and take the median.** Group by SIC code and size band and take the
+   **median**, so one very large or very odd company cannot skew the figure.
+   Below the minimum company count, show nothing.
+7. **Store.** Figures go into the shared read-only reference schema
+   (`phase-3-data-layer.md`). Raw ZIPs go to cold storage for 12 months.
+
+**Every month, on a schedule:** download the new month's file and repeat steps
+3–6 for it only. A company that files again gets a newer figure; its older
+years stay as history. Also download the Insolvency Service monthly tables.
+
+**When a borrower reports:** look up its industry figure as at the test date,
+compare, and freeze.
+
+⚠️ **New risk found while writing these steps:** EBITDA is **not a line in UK
+statutory accounts**, so it has to be built from components. Depreciation and
+amortisation usually sit in the notes, and how reliably they are tagged in iXBRL
+is unknown. **Add to the one-day spike:** for one sector, what share of filings
+give a usable EBITDA, and not just turnover and profit?
+
 ## What Phase 8 delivers
 
 A sector cohort built from SIC code plus size band, computed from harvested
