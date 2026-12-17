@@ -1,5 +1,9 @@
 # The 8-phase build plan
 
+> **Building starts from [`mvp-plan.md`](mvp-plan.md)** (2026-12-17): the MVP
+> drawn from these phases, as six milestones and a 10-step demo. The phase
+> documents below are the evidence behind it.
+
 Recovered from the 2026-10-25 session transcript and written down, because the
 plan itself had never been saved — only the individual phase assessments.
 
