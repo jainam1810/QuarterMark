@@ -531,6 +531,18 @@ amortisation usually sit in the notes, and how reliably they are tagged in iXBRL
 is unknown. **Add to the one-day spike:** for one sector, what share of filings
 give a usable EBITDA, and not just turnover and profit?
 
+## Later: the same data at due diligence
+
+`[Jainam 2026-12-17, not in scope yet]` Industry data also answers due diligence
+questions before a loan is made: *"is this borrower's margin normal for
+grocery?"* Jainam wants the two connected, so one borrower record runs from
+diligence to repayment, and the diligence figures become the baseline that
+covenant monitoring compares against.
+
+This is the **Underwriting** module already listed as Planned in the README.
+**Design consequence now:** don't tie industry figures to covenant tests only.
+Keep them usable for a borrower that has no covenants yet.
+
 ## What Phase 8 delivers
 
 A sector cohort built from SIC code plus size band, computed from harvested
