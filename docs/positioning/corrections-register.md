@@ -115,6 +115,12 @@ still come from the borrower. Say the first; never imply the second. A fund CFO 
 
 The README already frames this correctly: *"a smoke alarm, not a lie detector."*
 
+**Update 2026-12-17 (Jainam):** the mis-reporting pitch is dropped entirely. The README's
+worked example (reported 3.90×, recalculated 4.62×) and "borrowers mark their own
+homework" are removed. Recalculation is now pitched as checkable working, day-one history
+and the base for forecasting. The honest limit stays in the README in neutral words:
+*"QuarterMark checks the calculation, not the bookkeeping."*
+
 ---
 
 ## 8. "£15/month to serve, break-even at 2 customers"

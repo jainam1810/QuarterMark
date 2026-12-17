@@ -97,7 +97,7 @@ recalculate using our extracted definition.
 | Result | Meaning |
 |---|---|
 | Our number matches theirs | Strong evidence our definition is right |
-| They differ | **Either they are wrong or we are — and finding out is the product** |
+| They differ | **Check our reading of the agreement first.** A difference is a prompt to look, not an accusation (reframed 2026-12-17) |
 
 **This is a continuous correctness check that costs nothing and runs forever.**
 A definition that has matched the borrower's own arithmetic for six consecutive

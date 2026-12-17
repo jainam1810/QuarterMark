@@ -32,6 +32,32 @@ surface is three modules — Value, Monitor, Extract — with valuation as the c
 The strongest covenant claim found was one marketing line; no documented breach engine,
 headroom model or forecasting.
 
+## Named but not verified (2026-12-17)
+
+An AI-generated market summary Jainam pasted names tools this document had not
+covered. **Searches the same day could not confirm any of their features**, so
+treat every line as a hypothesis until someone reads the vendor's own site.
+
+| Tool | What the summary claims | Overlaps with our |
+|---|---|---|
+| **Levercon** | Works alongside the lender's existing Excel; checks certificates against the agreement; **calculates headroom and cure sizes**; traces inputs to document cells | "Sits alongside Excel", cushion, equity cure |
+| **Resiliq** | Flags **covenant drift before test dates**; runs **interest rate shock** simulations | Forecasting, stress test |
+| **Capsa AI** | Underwriting, extraction and monitoring in one workspace | Core loop, later Underwriting |
+| **ArcaLabs** | Lifts covenant definitions from the agreement; recurring tests traced to clauses | Core loop |
+| Alkymi, V7 Go | Document extraction with citations | Extraction only |
+
+Levercon's site exists (it appeared in an earlier search as the author of a
+vendor comparison page). Resiliq was already listed as unverified in
+`../research/technical-research.md:627`.
+
+**If these claims are true, forecasting, cure sizing and stress testing are not
+unique one by one.** That matches the wording in `../build-plan/mvp-plan.md`:
+the claim is the combination, on each contract's exact definitions, with
+industry comparison, for small UK funds. None of the summaries mention industry
+comparison or the add-back gap.
+
+**To do before any pitch names a competitor:** read each vendor's site directly.
+
 ## Strategy
 
 **Do not compete on price.** Decided 2026-08-21. A newer entrant will always undercut; cutting

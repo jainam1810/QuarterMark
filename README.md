@@ -3,7 +3,8 @@
 **Covenant intelligence for private credit funds.**
 
 QuarterMark reads a fund's loan agreements, recalculates every covenant from the
-borrower's own financial statements, and warns the fund before a borrower breaches.
+borrower's own financial statements, compares each borrower with its industry,
+and warns the fund before a borrower breaches.
 
 ---
 
@@ -13,15 +14,16 @@ A private credit fund lends, say, £300m across 50 companies. Every loan carries
 rules - *"debt must stay under 4× profit"*, *"interest cover must exceed 3×"* -
 buried inside 200-page legal agreements.
 
-Every quarter the fund has to check all of them. At smaller funds this is done by
-hand, in Excel:
+Every quarter the fund has to check all of them. Many smaller funds still do this
+by hand, in Excel:
 
 | What goes wrong | Why it matters |
 |---|---|
-| **It eats time.** Chasing documents, finding numbers, retyping, recalculating. | Roughly two analyst-weeks per quarter. |
-| **There's a blind spot.** Between quarterly reports, nobody knows the current position. | Companies don't fail on reporting dates. |
+| **It eats time.** Chasing documents, finding numbers, retyping, recalculating. | Every loan, every quarter, rebuilt by hand. |
+| **There's a blind spot.** Between quarterly reports, the fund has little to go on. | Companies don't fail on reporting dates. |
 | **Excel shows a state, not a direction.** It answers *"have they breached?"*, never *"how fast are they heading there?"* | A borrower can drift toward the limit for three quarters while the sheet says "fine". |
-| **Borrowers mark their own homework.** Tired analysts accept the borrower's reported ratio instead of recalculating it. | The party who benefits from "all good" is the one being trusted. |
+| **Compliance can look healthier than the business.** Add-backs the agreement allows lift covenant profit above the profit in the accounts, so a borrower can pass while its real leverage climbs. | Across about 700 deals, S&P found leverage a year after closing was a median 2.3 turns higher than projected. |
+| **One company, or the whole industry?** A fund holds only a few borrowers in each sector. | It can't tell whether one borrower is struggling or its whole industry is, and the right response to each is different. |
 
 A missed breach is expensive. Waiving one typically costs the borrower a fee of a
 quarter to a half percent of the loan, plus legal costs - and an awkward
@@ -55,25 +57,21 @@ QuarterMark pulls the raw figures out of the borrower's accounts - debt, cash,
 operating profit, depreciation, adjustments - and shows **the page each number
 came from**. Every figure is traceable back to the source document.
 
-### 4. Recalculate independently - the core of the product
+### 4. Recalculate independently, and show the working
 
-QuarterMark does not accept the ratio the borrower reported. It recalculates it
-from the raw financials, applying that contract's exact definition, including
-caps and carve-outs.
+QuarterMark recalculates every covenant itself, applying that contract's exact
+definition, including caps and carve-outs. Every figure links to the page it
+came from, and the whole calculation downloads as an Excel workbook with live
+formulas, so the analyst can check the working in the tool they already use.
 
-> **Worked example.** A borrower reports net leverage of **3.90×** against a
-> 4.50× limit - comfortably compliant. Recalculating from the audited accounts
-> gives **4.62×** - a breach.
->
-> The gap is £2.44m of EBITDA add-backs the agreement doesn't permit:
-> £1.35m of exceptional items above the contract's £500k annual cap, and £1.09m
-> of run-rate synergies allowed only in connection with a Permitted Acquisition
-> that never happened.
+Each quarter that matches the borrower's own figure confirms QuarterMark has
+read the agreement correctly. The underlying figures still come from the
+borrower's accounts: QuarterMark checks the calculation, not the bookkeeping.
 
-**What this catches:** misapplication of the contract's own definitions.
-**What it does not catch:** falsified underlying figures. The raw numbers still
-come from the borrower - audited accounts remain the defence against outright
-fraud. This is a smoke alarm, not a lie detector.
+**History from day one.** Upload the agreement with the last eight compliance
+certificates and QuarterMark rebuilds two years of covenant history the same
+day, so trends and forecasts work from the first week, not after a year of new
+quarters.
 
 ### 5. Show the trend, then forecast it
 
@@ -81,18 +79,46 @@ Every covenant carries its headroom history. The dashboard sorts worst-first and
 shows direction - a borrower moving +0.80× over four quarters is a different
 conversation from one sitting flat, even when both are technically compliant.
 
-Then the forecast: *at this trajectory, this borrower breaches in about 75 days.*
-A 60–90 day runway is the difference between renegotiating from strength and
-discovering a breach on the deadline.
+Then the look ahead. Each part is shown separately, never blended into one score:
 
-### 6. Watch between reporting dates
+- **Step-downs.** Many agreements tighten their limits on set dates. QuarterMark
+  applies the future limit from the agreement's own schedule: *leverage steps
+  down to 4.00× in Q4; at today's figures, headroom falls from 0.60× to 0.15×.*
+- **Cushion.** *Profit can fall 16% before this covenant breaches.*
+- **Trend.** *At this trajectory, this borrower breaches in about 75 days* -
+  shown with its method, the quarters behind it, and a range.
+- **Cure.** *If it does breach, about £3.1m of equity puts it right.*
+
+Step-downs and cushion are arithmetic on the agreement itself; the trend is a
+projection and says so. A 60–90 day runway is the difference between
+renegotiating from strength and discovering a breach on the deadline.
+
+### 6. Compare with the industry
+
+Is this borrower struggling, or is its whole industry? QuarterMark compares each
+borrower with every UK company in its industry, using public Companies House
+accounts, and shows whether it is more leveraged than its peers and leaning
+harder on add-backs than normal. More under *Industry comparison, and the
+add-back gap* below.
+
+### 7. Watch between reporting dates
 
 Company filings are monitored daily. Not for fresh financials - private companies
 file accounts annually, often abridged and late - but for **events**: a new charge
-registered, a director resignation, accounts overdue, insolvency notices.
-These surface within days instead of at the next quarterly pack.
+registered, a director resignation, accounts overdue, a winding-up petition in
+The Gazette, insolvencies rising across the borrower's industry.
 
-### 7. Report
+They arrive as one alert per borrower, next to the covenants they threaten, with
+every reason linked to its source: *taking on new debt AND trending toward
+breach - look now.*
+
+### 8. Ask the whole book
+
+*If profits fall 10% everywhere, who breaches? If rates rise 1%, whose interest
+cover fails?* Answered across the whole book in seconds. AI turns the question
+into a scenario; the covenant engine does the arithmetic.
+
+### 9. Report
 
 Regulatory and investor reports assemble from data already verified, with the
 full approval history attached - who approved which figure, when, against which
@@ -209,7 +235,7 @@ for the enterprise suites built for billion-pound managers.
 
 Three people inside the fund feel three different pains:
 
-- **The analyst** - the two-week manual grind each quarter
+- **The analyst** - the manual grind each quarter
 - **The portfolio manager** - being blindsided by a borrower in trouble
 - **The COO** - proving to investors and the regulator that the fund monitors properly
 
@@ -243,8 +269,9 @@ printing.
 ## Status
 
 Early development. The design system, module registry, permission model and
-formatting layer are in place; the covenant engine and document pipeline are
-being built.
+formatting layer are in place. The MVP is being built forecasting-first: the
+covenant engine with forecasting, then industry comparison, then the app around
+them. See [the MVP plan](docs/build-plan/mvp-plan.md).
 
 ---
 

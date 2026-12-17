@@ -159,6 +159,11 @@ all of them together, on each contract's exact definitions, for small UK
 funds.** Not found is not proof of absence; three uniqueness claims in this
 repo have already failed (`../positioning/corrections-register.md`).
 
+⚠️ **"Not advertised" below means "not found by us".** A market summary pasted
+on 2026-12-17 names Levercon (headroom and cure sizing beside Excel) and
+Resiliq (covenant drift before test dates, rate shocks). Neither could be
+confirmed by search; see `../positioning/competitive-landscape.md`.
+
 | Feature | Value | Who else does something like it | Source |
 |---|---|---|---|
 | **Step-down forecast** | The limit tightens on a known date. Pure arithmetic, no guessing | Not advertised | architecture-proposals line 4390 |
@@ -283,6 +288,7 @@ Each fails silently and passes a happy-path test.
 | A browser-chosen file key can overwrite another fund's file | M3 |
 | Table owners bypass row security; `search_path` is not a boundary | M3 |
 | Unique and foreign keys reveal another tenant's data exists | M3 |
+| Covenants test the borrower **group**; Companies House files per **company**. `[ASSERTED]` Record every obligor's and the parent's company number, compare industry figures on the group's consolidated accounts, and watch all of them for events | M2, M3, M6 |
 | A replay that matches the borrower may share a misreading of the agreement, so a match is evidence, not certification | M4 |
 | Solvent liquidations scored as distress | M6 |
 | Colour-only status vanishes in greyscale | Every screen |
