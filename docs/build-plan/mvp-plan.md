@@ -181,10 +181,10 @@ or registry alerts. See `../positioning/competitive-landscape.md`.
 | **Excel tracker import** | Nothing re-typed; the fund's spreadsheet becomes the starting point | Not advertised | README "Sits alongside Excel" |
 | **Excel backtest workbook** | Every number checkable offline | Lumonic advertises source traceability | ADR 0005 |
 
-## Added from the competitor review (proposed, Jai to confirm)
+## Added from the competitor review (confirmed by Jai, 2026-12-17)
 
 Reading Levercon, Resiliq, Capsa AI and ArcaLabs on 2026-12-17 showed five
-things worth adding (`../positioning/competitive-landscape.md`).
+things worth adding. **Jai confirmed the first four for the MVP** (`../positioning/competitive-landscape.md`).
 
 | Feature | What we would build | Where | Extra time `[ESTIMATE]` |
 |---|---|---|---|
@@ -194,7 +194,7 @@ things worth adding (`../positioning/competitive-landscape.md`).
 | **Investor evidence pack** | One click: every covenant tested this period, who approved it, when, against which version. Built from the audit trail | M7 | About 3 days |
 | **Email in** | A private address per borrower; attachments file themselves against the facility and queue for review | After MVP | About 1 week, plus attachment scanning |
 
-With the first four, the estimate moves from about 16 weeks to **about 18**.
+These four move the estimate from about 16 weeks to **about 18**.
 
 **Left for later:** comparing terms with the fund's past deals (needs several
 agreements loaded), underwriting memos, and an MCP connection for AI
@@ -257,15 +257,15 @@ something you can show.
 | **1** | 3–4 | **Engine and forecasting.** Eight-node AST, exact decimals, rounding policy, all four modes. Step-down schedules resolved by test date, cushion and equity cure in closed form, trend projection with range, plan vs actual, what-if shocks. Excel workbook from the same AST, round-trip tested. **Forecaster back-tested on the corpus history** | "Breach in about 75 days" on a real company's history, and how close that projection would have been |
 | **2** | 5–6 | **Industry benchmarking.** Harvest the last 12 months of filings, read the numbers, medians by industry and size for **every** sector, borrower vs industry, add-back gap, industry trend, sector insolvencies. Shared reference tables | Any UK company number in, its industry comparison out |
 | **3** | 7–8 | Database with the tenant boundary and consent flag, secure upload, extraction, review, approve. Security agent attacks 1–7 | Upload, review, approve |
-| **4** | 9–10 | **Acts 1, 2 and 3 in the app:** certificate extraction, quarterly test, day-one history, trace, Excel download, **forecast panel, industry panel**, portfolio overview | The core demo on a real agreement |
-| **5** | 11–12 | **Act 5 in the app:** stress test, plain-English questions, Excel tracker import | "Who breaches at -10%" |
-| **6** | 13–14 | **Act 4:** Companies House polling, Gazette petitions (with dismissals paired, solvent liquidations excluded), the combined "look now" alert | The alert, every reason linked |
-| **7** | 15–16 | Open the AWS account and deploy. Demo tenant, security pass, greyscale and reduced-motion checks, demo script | A URL with all five acts |
+| **4** | 9–11 | **Acts 1, 2 and 3 in the app:** certificate extraction, quarterly test, day-one history, trace, Excel download, **forecast panel, industry panel**, portfolio overview. **Amendments and waivers** (upload, see what changed, approve, new locked version). **Quarterly monitoring note** drafted for sign-off | The core demo on a real agreement, an amendment applied, and a signed-off note |
+| **5** | 12–14 | **Act 5 in the app:** stress test, plain-English questions, Excel tracker import. **Borrower chasing:** reporting calendar, reminder emails, overdue list | "Who breaches at -10%", and a reminder sent for a late certificate |
+| **6** | 15–16 | **Act 4:** Companies House polling, Gazette petitions (with dismissals paired, solvent liquidations excluded), the combined "look now" alert | The alert, every reason linked |
+| **7** | 17–18 | Open the AWS account and deploy. **Investor evidence pack** from the audit trail. Demo tenant, security pass, greyscale and reduced-motion checks, demo script | A URL with all five acts |
 
-`[ESTIMATE]` **About 16 weeks for one full-time developer with Claude Code.**
+`[ESTIMATE]` **About 18 weeks for one full-time developer with Claude Code.**
 Forecasting and industry benchmarking can be shown at **week 6**, before the
-app exists. The core demo is in the app at week 10 and the full demo at week
-16. Milestone 0 is the biggest swing factor.
+app exists. The core demo is in the app at week 11 and the full demo at week
+18. Milestone 0 is the biggest swing factor.
 
 If time runs short, cut from the end of a milestone, never the honesty rules or
 the security attacks.
