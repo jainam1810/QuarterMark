@@ -218,6 +218,59 @@ getting it right in Phase 3 rather than bolting it on.
 rewrite history. Corrections create a **new** version; the old one stays
 readable.
 
+## When the comparison switches on, and how often each number updates
+
+`[Jainam 2026-12-17]` Proposed: when a new borrower joins, set the system up,
+enable industry benchmarking only after 3 months, calculate on those 3 months,
+then recalculate every month.
+
+**The instinct is right: never show a comparison before it is reliable.** Two
+parts of the mechanism change.
+
+### 1. Switch on when the data is ready, not after a timer
+
+Waiting 3 months creates no industry data. The industry figures come from
+accounts companies have **already filed**, so they exist on day one. And 3
+months of filings would be a **biased slice**, covering only the companies that
+happened to file in those months, so it is worse than the full 12 months we
+can download immediately.
+
+**The comparison switches on when both are true:**
+
+| Condition | Why |
+|---|---|
+| The borrower's **first compliance certificate** is in | The borrower side needs real numbers |
+| The industry group has **enough companies** | Too few means show nothing (minimum to be set in the spike) |
+
+**In practice this lands close to Jainam's 3 months.** A new loan's first
+certificate usually arrives within a quarter. And for an **existing loan**, the
+fund can upload its latest certificate at onboarding, so the comparison works
+**on day one**. That upload doubles as a correctness check on the covenant
+definition (`../research/architecture-proposals.md:3371`).
+
+### 2. Only one row can change monthly
+
+| Row | Updates | Because its numbers come from |
+|---|---|---|
+| Covenant leverage | **Quarterly** | The borrower's compliance certificate |
+| Real (statutory) leverage | **Quarterly** | The same certificate |
+| Add-backs % | **Quarterly** | The same certificate |
+| Industry insolvencies | **Monthly** ✅ | Insolvency Service, published monthly |
+
+Recalculating the first three monthly would show the same numbers in two months
+out of three. Worse, recalculating against an industry figure that has moved
+**breaks the freeze rule above**, so the Q1 report would change after it was
+shown to an investment committee.
+
+The industry figure itself **refreshes monthly in the background** as new
+accounts arrive. Each quarter's comparison uses the figure **as at that
+quarter's test date**, frozen.
+
+⚠️ **One exception, unverified:** if borrowers also send **monthly management
+accounts** (some facility agreements require them), real leverage and the
+add-back trend could update monthly too. **Ask funds.** Recorded as
+`../open-questions.md` Q4.
+
 ## What the comparison actually is
 
 `[Jainam 2026-10-25: "once arrived, our platform will show... how this company
@@ -370,8 +423,8 @@ It remains customer-facing. Onboard a borrower in an unseen sector:
 
 | | Day one |
 |---|---|
-| Parse everything we download | Years of sector history, immediately |
-| Parse only known sectors | Re-parse 150–250 GB of archives on demand |
+| Parse everything we download | Every sector's latest figure and one-year trend, immediately |
+| Parse only known sectors | Re-download and re-parse 12 months of files for each new sector |
 
 Since the bytes are already on disk and already decompressed during parsing,
 extracting every sector costs compute once and saves re-doing it later.
@@ -395,9 +448,9 @@ against ~100 MB per raw daily ZIP. Measure it in the spike rather than trusting
 this figure.
 
 ⚠️ **One caveat on deleting the raw file:** if the parser later turns out to
-have a bug, the original cannot be re-downloaded beyond 12 months. **Retain raw
-ZIPs for a rolling window — 12–24 months — before deletion.** At £1/month this
-is cheap insurance, and it preserves the ability to re-parse.
+have a bug, we need the originals to re-parse. The historic archive probably
+makes them re-downloadable, but that is unverified, so **retain raw ZIPs for a
+rolling 12 months before deletion.** At pennies a month it is cheap insurance.
 
 ## The constraints that shape the build
 
@@ -407,19 +460,25 @@ downloading the filing and parsing the iXBRL ourselves. The Document API is
 rate-limited and does not scale for bulk work. **So the bulk files are the only
 viable route, not the API.**
 
-**2. History is available — back-fill it, do not accumulate it.**
-`[VERIFIED 2026-10-25]` The *current* monthly page holds only 12 months, but
-**`historicmonthlyaccountsdata.html` lists monthly archives from 2008 to 2025**
-(2008–2009 as full-year ZIPs, monthly from 2010).
+**2. No history back-fill is needed. The last 12 months is enough.**
+`[revised 2026-12-17]` Jainam: *"why do we need back till 2008, we don't."*
+Correct, and it goes further than that: we need no archive at all.
 
-Recent months are **substantially larger than the live files suggest**:
-Dec 2016 at 1,989 MB, **Dec 2023 and Dec 2025 at 4.1 GB each**. So a five-year
-back-fill is of the order of **150–250 GB**, downloaded once.
+- **Every UK company files accounts once a year.** So the last 12 months of
+  filings, which the *current* monthly page already holds, contains **every
+  company's latest accounts**. That is the full industry figure.
+- **Each filing also carries last year's numbers** (prior-year comparatives).
+  So the same 12 months gives a **one-year trend** as well: "industry leverage
+  went from 3.5x to 3.8x".
 
-At archival-tier pricing that is still well under £1/month to store — but the
-*download and parse* is a real one-off job, not a background trickle. Plan it as
-a batch task, and note the page's own warning that large files take several
-minutes each.
+**So: download the last 12 months once, then each new month going forward.**
+History builds itself from there. ⚠️ **Verify in the one-day spike** that the
+prior-year figures are machine-readable in iXBRL, not just printed.
+
+The historic archive (`historicmonthlyaccountsdata.html`, 2008–2025) stays
+useful for one thing only: re-downloading originals if a parser bug forces a
+re-parse. **It is not part of the plan.** The earlier "five-year back-fill,
+150–250 GB" is withdrawn.
 
 **3. Coverage is partial.** `[ESTIMATE, third-party]` Bulk XBRL is estimated at
 **60–75%** of filings. Paper filings are excluded entirely. One older source put
@@ -459,8 +518,8 @@ anything.
 
 | Action | When |
 |---|---|
-| Back-fill the historic archive (2008–2025, ~150–250 GB for five years) | Phase 8 — **no deadline** |
-| Parse on arrival, keep extracted figures, retain raw ZIPs 12–24 months only | Phase 0 |
+| Download the last 12 months of accounts once, then each new month | Phase 8 — **no back-fill, no archive** |
+| Parse on arrival, keep extracted figures, retain raw ZIPs 12 months only | Phase 8 |
 | Harvest Insolvency Service SIC tables (back to 2015, available any time) | Phase 6 |
 | Evaluate open-source iXBRL extractors before building one | Phase 8 |
 | Measure real coverage per sector before shipping any comparison | Phase 8 |

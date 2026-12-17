@@ -195,3 +195,24 @@ Current candidate answers, and their status:
 
 **Ask on the next fund call:** *"You already look at X. What would make you
 switch, and what would stop you?"*
+
+---
+
+## Q4. Do borrowers send monthly management accounts as well as quarterly certificates?
+
+**Raised 2026-12-17.** Industry benchmarking updates its borrower-side numbers
+(covenant leverage, real leverage, add-backs) **quarterly**, because they come
+from the compliance certificate. Only industry insolvencies update monthly.
+
+If borrowers also send **monthly management accounts**, which some facility
+agreements require, real leverage and the add-back trend could update monthly,
+and funds would get earlier warning between test dates.
+
+⚠️ `[UNVERIFIED]` how common monthly management accounts are in UK lower
+mid-market lending.
+
+**Ask:** *"Besides the quarterly compliance certificate, do your borrowers send
+you anything monthly? What do you do with it?"*
+
+See `build-plan/phase-8-industry-benchmarking.md`, "When the comparison switches
+on".

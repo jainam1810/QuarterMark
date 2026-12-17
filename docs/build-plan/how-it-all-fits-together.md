@@ -18,10 +18,10 @@ until you see it laid out.
 
 ## Track A — Building the sector picture
 
-**Runs whether or not we have a single customer.** `[corrected 2026-10-25]` An
-earlier version said this had to start immediately. It does not — Companies
-House keeps a downloadable archive back to 2008, so the history can be
-back-filled whenever the feature is built.
+**Runs whether or not we have a single customer.** `[revised 2026-12-17]` No
+history back-fill: the last 12 months of filings holds every company's latest
+accounts, and each filing carries last year's numbers too, so one download gives
+the industry figure and a one-year trend. After that, one new file a month.
 
 ```
   every month
@@ -145,7 +145,7 @@ Neither needs the borrower to send anything. See `phase-6-early-warning.md`.
 
 | When | What happens |
 |---|---|
-| **Oct 2026** | Harvester back-fills five years of the historic archive, then runs monthly. |
+| **Oct 2026** | Harvester downloads the last 12 months of accounts, then one new file a month. |
 | **Jan 2027** | A fund signs up. Uploads the Castle Grocers facility agreement. AI extracts 4 covenants; analyst verifies each against its source page. |
 | **Jan 2027** | Castle Grocers tagged as SIC `47110` — retail sale in non-specialised stores, food predominating. |
 | **Feb 2027** | Castle Grocers submits Q4-2026 compliance certificate. |

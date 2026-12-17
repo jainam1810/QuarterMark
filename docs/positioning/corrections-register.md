@@ -189,5 +189,9 @@ holds — but on the *other* reason, that the bulk file cannot be filtered by se
 downloaded once, and the harvester has no deadline. See
 `../reference/data-sources.md` and `../build-plan/phase-8-industry-benchmarking.md`.
 
+**Update 2026-12-17 (Jainam):** no back-fill at all. The last 12 months of filings holds
+every company's latest accounts plus prior-year comparatives, which is enough for the
+industry figure and a one-year trend.
+
 **Process lesson, the second this week:** when a secondary source states a limit, check
 the primary site for the exception before building a recommendation on it.

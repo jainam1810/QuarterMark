@@ -28,9 +28,10 @@ monthly ZIPs from **2008 to 2025** — full-year archives for 2008–2009, month
 from 2010. Sizes grow sharply: Jan 2010 at 130 MB, Dec 2016 at 1,989 MB,
 **Dec 2023 and Dec 2025 at 4.1 GB each**.
 
-So a five-year back-fill is roughly **150–250 GB downloaded once**, not a
-trickle that must start today. Earlier build-plan documents claimed the opposite
-and have been corrected.
+**We don't need it.** `[revised 2026-12-17]` The last 12 months on the monthly
+page already holds every company's latest accounts, plus last year's numbers as
+comparatives. The archive is kept only as a fallback for re-downloading
+originals after a parser bug. The earlier "five-year back-fill" is withdrawn.
 
 ### Basic company data — needed to map a borrower to a sector
 
