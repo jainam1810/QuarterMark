@@ -177,8 +177,10 @@ export function formatQuarterLabel(
   if (Number.isNaN(d.getTime())) return "—";
 
   const month = d.getUTCMonth() + 1;
+  // The year-end month itself (0 months after) closes Q4, not Q1.
   const monthsAfterYearEnd = (month - financialYearEndMonth + 12) % 12;
-  const quarter = Math.floor(monthsAfterYearEnd / 3) + 1;
+  const quarter =
+    monthsAfterYearEnd === 0 ? 4 : Math.ceil(monthsAfterYearEnd / 3);
 
   // The financial year is named for the year in which it ends.
   const fyYear = month > financialYearEndMonth ? d.getUTCFullYear() + 1 : d.getUTCFullYear();

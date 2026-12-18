@@ -3,6 +3,25 @@
 **Verdict: ✅ Buildable. No blockers. Low risk.**
 Checked 2026-10-25.
 
+## Built 2026-12-18 (MVP Milestone 0, chunk 1)
+
+- **Vitest** unit tests (`npm test`), **Playwright** end-to-end test against the
+  production build (`npm run test:e2e`), `npm run typecheck`, `npm run lint`.
+- **CI** in `.github/workflows/ci.yml`: lint, types, unit tests and
+  `npm audit --audit-level=high` in one job, the end-to-end test in another.
+- **Next.js updated 16.3.0 → 16.5.3.** `npm audit` reported critical flaws in
+  16.3.0, including unauthenticated remote code execution. Audit now reports 0
+  vulnerabilities. The bundled docs moved to `node_modules/next/dist/docs/app/`.
+- **`@types/node` 20 → 22**, to match the installed Node 22 and Vitest 5.
+- **First red test found a real bug:** `formatQuarterLabel` labelled every
+  quarter one ahead (31 March showed as Q2). Fixed.
+- **Known issue left for Milestone 1:** `formatRatio(4.4951)` displays `4.50x`,
+  which its own comment says must not happen. No display rounding is safe
+  without the limit and its direction, so pass or breach must come from the
+  engine. Pinned by a `test.fails` in `src/lib/format.test.ts`.
+- ESLint now ignores `.claude/`, `graphify-out/` and `private/`; it had been
+  scanning a diagram tool's bundled files.
+
 ## Can we build it?
 
 Yes. Nothing here is novel — it is standard setup. The only two questions worth

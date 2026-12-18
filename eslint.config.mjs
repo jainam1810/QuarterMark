@@ -12,6 +12,12 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Tooling and generated output, not product code:
+    ".claude/**",
+    "graphify-out/**",
+    "private/**",
+    "test-results/**",
+    "playwright-report/**",
   ]),
 ]);
 
